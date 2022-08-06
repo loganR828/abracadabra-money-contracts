@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.8.0;
 
-import "../interfaces/IOracle.sol";
-import "../interfaces/IAggregator.sol";
+import "interfaces/IOracle.sol";
+import "interfaces/IAggregator.sol";
 
 contract InvertedLPOracle is IOracle {
     IAggregator public immutable denominatorOracle;
