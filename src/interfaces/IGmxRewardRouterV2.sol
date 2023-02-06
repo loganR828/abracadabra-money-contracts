@@ -73,15 +73,6 @@ interface IGmxRewardRouterV2 {
 
     function isInitialized() external view returns (bool);
 
-    function mintAndStakeGlp(
-        address _token,
-        uint256 _amount,
-        uint256 _minUsdg,
-        uint256 _minGlp
-    ) external returns (uint256);
-
-    function mintAndStakeGlpETH(uint256 _minUsdg, uint256 _minGlp) external payable returns (uint256);
-
     function pendingReceivers(address) external view returns (address);
 
     function setGov(address _gov) external;
