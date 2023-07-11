@@ -6,5 +6,7 @@ import "mixins/OperatableV2.sol";
 {{/if}}
 
 contract {{contractName}}{{#if operatable}} is OperatableV2{{/if}} {
-    
+    {{#if operatable}}
+    constructor(address _owner) OperatableV2(_owner) {}
+    {{/if}}
 }
