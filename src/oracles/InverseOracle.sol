@@ -15,17 +15,18 @@ contract InverseOracle is IOracle {
     /// @notice Construct an oracle that inverts the price of an aggregator
     /// @param _desc A description of the oracle
     /// @param _aggregator The aggregator to invert
-    /// @param upscaledTargetDecimals The number of decimals to return, 0 to use the aggregator's decimals
-    constructor(string memory _desc, IAggregator _aggregator, uint8 upscaledTargetDecimals) {
+    /// @param _upscaledTargetDecimals The number of decimals to return, 0 to use the aggregator's decimals
+    constructor(string memory _desc, IAggregator _aggregator, uint8 _upscaledTargetDecimals) {
         aggregator = _aggregator;
         desc = _desc;
 
         uint8 aggregatorDecimals = _aggregator.decimals();
 
-        decimalScale = upscaledTargetDecimals > aggregatorDecimals
-            ? 10 ** ((upscaledTargetDecimals * 2) - (upscaledTargetDecimals - aggregatorDecimals))
+        decimalScale = _upscaledTargetDecimals > aggregatorDecimals
+            ? 10 ** ((_upscaledTargetDecimals * 2) - (_upscaledTargetDecimals - aggregatorDecimals))
             : 10 ** (aggregatorDecimals * 2);
-        decimals = upscaledTargetDecimals;
+
+        decimals = _upscaledTargetDecimals > aggregatorDecimals ? _upscaledTargetDecimals : aggregatorDecimals;
     }
 
     function _get() internal view returns (uint256) {
