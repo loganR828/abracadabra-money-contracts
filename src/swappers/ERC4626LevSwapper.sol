@@ -53,6 +53,12 @@ contract ERC4626LevSwapper is ILevSwapperV2 {
         uint256 _amount = token.balanceOf(address(this));
         _amount = vault.deposit(_amount, address(bentoBox));
 
+        // Refund remaining mim balance to the recipient
+        uint256 balance = mim.balanceOf(address(this));
+        if (balance > 0) {
+            mim.safeTransfer(recipient, balance);
+        }
+        
         (, shareReturned) = bentoBox.deposit(IERC20(address(vault)), address(bentoBox), recipient, _amount, 0);
 
         extraShare = shareReturned - shareToMin;
