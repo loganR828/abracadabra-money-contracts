@@ -5,9 +5,10 @@ import {OwnableRoles} from "@solady/auth/OwnableRoles.sol";
 import {SafeTransferLib} from "@solady/utils/SafeTransferLib.sol";
 import {FeeCollectable} from "/mixins/FeeCollectable.sol";
 import {IERC4626} from "/interfaces/IERC4626.sol";
-import {IMagicKodiakVault} from "/interfaces/IMagicKodiakVault.sol";
-import {IKodiakVaultStaking} from "/interfaces/IKodiak.sol";
-import {IKodiakVaultV1, IKodiakVaultStaking, IKodiakV1RouterStaking} from "/interfaces/IKodiak.sol";
+import {IMagicInfraredVault} from "/interfaces/IMagicInfraredVault.sol";
+import {IInfraredStaking} from "/interfaces/IInfraredStaking.sol";
+import {IBexVault} from "/interfaces/IBexVault.sol";
+import {IKodiakVaultV1, IKodiakV1RouterStaking} from "/interfaces/IKodiak.sol";
 
 /// @notice Contract to harvest rewards from the staking contract and distribute them to the vault
 contract MagicKodiakVaultHarvester is OwnableRoles, FeeCollectable {
@@ -21,7 +22,7 @@ contract MagicKodiakVaultHarvester is OwnableRoles, FeeCollectable {
 
     uint256 public constant ROLE_OPERATOR = _ROLE_0;
 
-    IMagicKodiakVault public immutable vault;
+    IMagicInfraredVault public immutable vault;
     address public immutable asset;
     address public immutable token0;
     address public immutable token1;
@@ -29,7 +30,7 @@ contract MagicKodiakVaultHarvester is OwnableRoles, FeeCollectable {
     IKodiakV1RouterStaking public router;
     address public exchangeRouter;
 
-    constructor(IMagicKodiakVault _vault, address _owner) {
+    constructor(IMagicInfraredVault _vault, address _owner) {
         vault = _vault;
         _initializeOwner(_owner);
 
@@ -75,7 +76,7 @@ contract MagicKodiakVaultHarvester is OwnableRoles, FeeCollectable {
     ////////////////////////////////////////////////////////////////////////////////
 
     function setExchangeRouter(address _exchangeRouter) external onlyOwner {
-        IKodiakVaultStaking staking = vault.staking();
+        IInfraredStaking staking = vault.staking();
 
         for (uint256 i = 0; i < staking.getAllRewardTokens().length; i++) {
             address reward = staking.rewardTokens(i);
